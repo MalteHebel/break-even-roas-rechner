@@ -1,0 +1,136 @@
+/* Rechner-Layout: Eingaben und Ergebnisse, Kennzahlen, Balken mit Tooltip,
+   Rechenweg, Ist-ROAS, Kennzahlen-Leiste. Grundstil: basis.css */
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+.results { display: grid; gap: 16px; }
+@media (max-width: 1140px) {
+  .layout { grid-template-columns: 1fr; }
+  .results { order: -1; }
+}
+
+/* Ziel-Gewinn über den Kennzahlen */
+.ziel-panel { padding: 12px 20px; }
+
+/* ---------- Kennzahlen (wie .pk-stat: Wert groß, Bezeichnung darunter) ---------- */
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kpi {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface);
+}
+.kpi .val { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi .lbl { color: var(--muted); font-size: 14px; }
+.kpi.small .val { font-size: 26px; }
+.kpi.primary { border-color: var(--text); background: var(--text); color: #fff; }
+.kpi.primary .lbl { color: #9ca3af; }
+@media (max-width: 440px) {
+  .kpi { padding: 14px 16px; }
+  .kpi .val { font-size: 28px; }
+  .kpi.small .val { font-size: 22px; }
+}
+
+/* Retouren-Effekt */
+.impact { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--amber-soft); color: #78350f; }
+.impact b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Balken ---------- */
+.cap { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.barwrap { position: relative; }
+.bar { display: flex; gap: 2px; height: 32px; }
+.bar span {
+  display: block; height: 100%; min-width: 3px; border-radius: 3px; cursor: pointer;
+  transition: flex-grow 0.25s ease, opacity 0.15s ease;
+}
+.bar span:first-child { border-radius: 8px 3px 3px 8px; }
+.bar span:last-child { border-radius: 3px 8px 8px 3px; }
+.bar span:only-child { border-radius: 8px; }
+.bar.focus span:not(.on) { opacity: 0.25; }
+.tip {
+  position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 2; pointer-events: none;
+  padding: 8px 12px; border-radius: 10px; background: var(--text); color: #fff;
+  font-size: 13px; line-height: 1.35; white-space: nowrap; transform: translateX(-50%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+.tip b { display: block; font-weight: 600; }
+.tip span { font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; color: var(--muted); font-size: 14px; }
+.legend span { cursor: default; }
+.legend span.on { color: var(--text); }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.legend b { margin-left: 4px; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+/* Ohne Preis: kein leerer Balken, keine leere Tabelle */
+.bar:empty, .legend:empty, table:has(> tbody:empty) { display: none; }
+
+/* ---------- Rechenweg ---------- */
+table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+td { padding: 10px 0; border-top: 1px solid var(--border); vertical-align: top; }
+td.num { padding-left: 12px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td small { display: block; margin-top: 1px; color: var(--muted); font-size: 13px; }
+tr.first td { border-top: 0; }
+tr.minus td.num { color: var(--muted); }
+tr.sum td { border-top-color: var(--text); font-weight: 600; }
+tr.good td.num { color: var(--green); }
+tr.neg td.num { color: var(--red); }
+
+/* ---------- Ist-ROAS ---------- */
+.ist { display: grid; gap: 14px; }
+.ist-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.ist-kopf h2 { margin: 0; }
+.ist .ist-eingabe { padding-block: 0; }
+.ist-ergebnis { display: grid; gap: 12px; }
+.ist-werte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ist-werte > div { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; background: var(--bg); }
+.ist-werte .wert { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.ist-werte .wert.plus { color: var(--green); }
+.ist-werte .wert.minus { color: var(--red); }
+.ist-werte .lbl { color: var(--muted); font-size: 13px; }
+.ist .cap { margin: 0; }
+@media (max-width: 520px) { .ist-werte { grid-template-columns: 1fr; } }
+
+/* Status als Badge (wie .pk-badge) */
+.status { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.status.plus { background: var(--green-soft); color: var(--green); }
+.status.minus { background: var(--red-soft); color: var(--red); }
+.status.mittel { background: var(--amber-soft); color: var(--amber); }
+
+/* ---------- Rechenregeln, eingeklappt ---------- */
+.regeln { padding: 0; }
+.regeln > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px; font-weight: 600; cursor: pointer; list-style: none;
+}
+.regeln > summary::-webkit-details-marker { display: none; }
+.regeln > summary::after { content: "›"; color: #9ca3af; font-size: 22px; line-height: 1; transition: transform 0.15s; }
+.regeln[open] > summary::after { transform: rotate(90deg); }
+.regeln > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius); }
+.regeln ul { display: grid; gap: 6px; margin: 0; padding: 0 20px 18px 38px; color: var(--muted); font-size: 14px; }
+
+/* ---------- Kennzahlen-Leiste oben beim Scrollen ---------- */
+.kennzahlen-leiste {
+  position: fixed; top: 0; left: var(--sidebar); right: 0; z-index: 5;
+  display: flex; justify-content: center;
+  padding: 10px 16px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  border-bottom: 1px solid var(--border);
+  background: rgb(243 244 246 / 0.9);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  transform: translateY(-110%); transition: transform 0.2s ease;
+}
+.kennzahlen-leiste.sichtbar { transform: none; }
+.kennzahlen-leiste > div { display: flex; flex-direction: column; padding: 0 24px; border-left: 1px solid var(--border); }
+.kennzahlen-leiste > div:first-child { border-left: 0; }
+.kennzahlen-leiste b { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kennzahlen-leiste .lbl { order: 1; color: var(--muted); font-size: 12px; }
+.kennzahlen-leiste b.plus { color: var(--green); }
+.kennzahlen-leiste b.minus { color: var(--red); }
+@media (max-width: 760px) {
+  .kennzahlen-leiste { left: 0; justify-content: space-between; padding-inline: 12px; }
+  .kennzahlen-leiste > div { padding: 0 10px; }
+  .kennzahlen-leiste > div:first-child { padding-left: 0; }
+  .kennzahlen-leiste .lbl { font-size: 10.5px; }
+  .kennzahlen-leiste b { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .kennzahlen-leiste { transition: none; } }

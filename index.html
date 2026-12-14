@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Break-even-ROAS Rechner</title>
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/rechner.css">
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <span class="brand"><span class="logo">R</span>ROAS-Rechner</span>
+    <nav class="nav" aria-label="Rechner wählen">
+      <a class="nav-link" href="index.html" aria-current="page">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z M3 7v10l9 4 9-4V7 M12 11v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Pro Produkt
+      </a>
+      <a class="nav-link" href="warenkorb.html">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.2l2.3 10.7a1.8 1.8 0 0 0 1.8 1.3h8a1.8 1.8 0 0 0 1.7-1.3L21 8H6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+        Pro Warenkorb
+      </a>
+    </nav>
+  </aside>
+
+  <div class="content">
+  <main class="main">
+  <div class="title-row">
+    <h1 class="title">Break-even-ROAS <span class="title-sub">pro Produkt</span></h1>
+    <button type="button" class="btn" id="reset">Werte zurücksetzen</button>
+  </div>
+
+  <div class="layout">
+    <form class="inputs" id="form" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>Preis</legend>
+        <div class="row">
+          <label for="vk">VK (brutto)</label>
+          <div class="field"><input id="vk" inputmode="decimal"><span class="unit">€</span></div>
+          <p class="hint">Verkaufspreis inkl. USt, so wie er im Shop steht. Das ist der Wert, den Meta/Google als Conversion melden.</p>
+        </div>
+        <div class="row">
+          <span id="ust-lbl" class="lbl-text">USt-Satz</span>
+          <div class="seg" role="radiogroup" aria-labelledby="ust-lbl">
+            <input type="radio" name="ust" id="ust19" value="19"><label for="ust19">19 %</label>
+            <input type="radio" name="ust" id="ust7" value="7"><label for="ust7">7 %</label>
+          </div>
+          <p class="hint">7 % z. B. für Lebensmittel und Bücher.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kosten pro Bestellung</legend>
+        <p class="group-hint">Kosten immer <b>netto</b> eintragen, also ohne USt. Als vorsteuerabzugsberechtigtes Unternehmen holst du dir die USt auf deine Kosten zurück.</p>
+        <div class="row">
+          <label for="ek">EK / Wareneinsatz (netto)</label>
+          <div class="field"><input id="ek" inputmode="decimal"><span class="unit">€</span></div>
+          <p class="hint">Einkaufspreis ohne USt, wie auf der Lieferantenrechnung netto ausgewiesen.</p>
+        </div>
+        <div class="row">
+          <label for="versand">Versandkosten (netto)</label>
+          <div class="field"><input id="versand" inputmode="decimal"><span class="unit">€</span></div>
+          <p class="hint">Was dich das Verschicken kostet, ohne USt. Beispiel: Label für 5,95 € brutto = 5,00 € netto.</p>
+        </div>
+        <div class="row">
+          <label for="verpackung">Versandverpackung (netto)</label>
+          <div class="field"><input id="verpackung" inputmode="decimal"><span class="unit">€</span></div>
+          <p class="hint">Karton, Füllmaterial, Etikett pro Bestellung, ohne USt.</p>
+        </div>
+        <div class="row wide">
+          <label class="switch" for="pickPackAn">
+            <input type="checkbox" id="pickPackAn" role="switch">
+            <span class="track" aria-hidden="true"></span>
+            <span>Versand über Fulfillment-Dienstleister</span>
+          </label>
+        </div>
+        <div id="pickPackFelder" hidden>
+        <div class="row">
+          <label for="pickPack">Pick &amp; Pack (netto)</label>
+          <div class="field"><input id="pickPack" inputmode="decimal"><span class="unit">€</span></div>
+          <p class="hint">Was der Dienstleister pro Bestellung fürs Kommissionieren und Verpacken berechnet, ohne USt.</p>
+        </div>
+        </div>
+        <div class="row">
+          <label for="payPct">Payment-Gebühr</label>
+          <div class="field"><input id="payPct" inputmode="decimal"><span class="unit">%</span></div>
+          <p class="hint">Prozent vom VK (brutto), den der Zahlungsanbieter nimmt. Auf Payment-Gebühren fällt keine USt an, also einfach den Satz aus deinem Tarif eintragen.</p>
+        </div>
+        <div class="row">
+          <label for="payFix">Payment-Fixgebühr</label>
+          <div class="field"><input id="payFix" inputmode="decimal"><span class="unit">€</span></div>
+          <p class="hint">Feste Gebühr pro Transaktion (z. B. Shopify), ohne USt. Betrag so wie in deinem Tarif.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Retouren</legend>
+        <div class="row wide">
+          <label class="switch" for="retAn">
+            <input type="checkbox" id="retAn" role="switch">
+            <span class="track" aria-hidden="true"></span>
+            <span>Retouren einrechnen</span>
+          </label>
+        </div>
+        <div id="retFelder" hidden>
+        <div class="row">
+          <label for="retQuote">Retourenquote</label>
+          <div class="field"><input id="retQuote" inputmode="decimal"><span class="unit">%</span></div>
+          <p class="hint">Anteil der Bestellungen, die zurückkommen. Zurückgeschickte Ware zählt als Verlust.</p>
+        </div>
+        <div class="row">
+          <label for="retKosten">Kosten pro Retoure (netto)</label>
+          <div class="field"><input id="retKosten" inputmode="decimal"><span class="unit">€</span></div>
+          <p class="hint">Rücksendelabel plus Bearbeitung, ohne USt. 0, wenn der Kunde die Rücksendung zahlt.</p>
+        </div>
+        </div>
+      </fieldset>
+
+    </form>
+
+    <section class="results" aria-live="polite">
+      <div class="alert" id="alert"></div>
+      <!-- Ziel-Gewinn: Stellschraube für Ziel-ROAS und Ziel-CPA, deshalb direkt über den Ergebnissen -->
+      <div class="panel ziel-panel">
+        <div class="row">
+          <label for="zielDb3">Ziel-Gewinn pro Bestellung (netto)</label>
+          <div class="field"><input id="zielDb3" inputmode="decimal"><span class="unit">€</span></div>
+          <p class="hint">Was nach Werbekosten pro Bestellung übrig bleiben soll (Ziel-DB3), ohne USt. Daraus ergeben sich Ziel-ROAS und Ziel-CPA.</p>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><span class="val" id="beRoas">–</span><span class="lbl">Break-even-ROAS</span></div>
+        <div class="kpi primary"><span class="val" id="zielRoas">–</span><span class="lbl">Ziel-ROAS</span></div>
+        <div class="kpi small"><span class="val" id="beCpa">–</span><span class="lbl">Break-even-CPA</span></div>
+        <div class="kpi small"><span class="val" id="zielCpa">–</span><span class="lbl">Ziel-CPA</span></div>
+      </div>
+
+      <p class="impact" id="impact" hidden></p>
+
+      <div class="panel">
+        <h2>Wohin der Verkaufspreis geht</h2>
+        <p class="cap" id="barCap" hidden></p>
+        <div class="barwrap">
+          <div class="tip" id="tip" hidden></div>
+          <div class="bar" id="bar" role="img"></div>
+        </div>
+        <div class="legend" id="legend"></div>
+
+        <table>
+          <tbody id="calc"></tbody>
+        </table>
+      </div>
+
+      <div class="panel ist" id="ist">
+        <div class="ist-kopf">
+          <h2>Was bringt dein aktueller ROAS?</h2>
+          <span class="status" id="istStatus" hidden></span>
+        </div>
+        <div class="row ist-eingabe">
+          <label for="istRoas">Ist-ROAS aus Meta oder Google</label>
+          <div class="field"><input id="istRoas" inputmode="decimal"><span class="unit">x</span></div>
+          <p class="hint">Conversion-Wert geteilt durch Werbeausgaben, so wie im Werbekonto angezeigt.</p>
+        </div>
+        <div class="ist-ergebnis" id="istErgebnis" hidden>
+          <div class="ist-werte">
+            <div><span class="wert" id="istCpa">–</span><span class="lbl">Werbekosten pro Bestellung</span></div>
+            <div><span class="wert" id="istGewinn">–</span><span class="lbl">Gewinn pro Bestellung (DB3)</span></div>
+            <div><span class="wert" id="istTausend">–</span><span class="lbl">Gewinn pro 1.000 € Werbebudget</span></div>
+          </div>
+          <p class="cap" id="istText"></p>
+        </div>
+      </div>
+
+      <details class="panel regeln">
+        <summary>So wird gerechnet</summary>
+        <ul>
+          <li>DB1 = Umsatz (netto, nach Retouren) minus Wareneinsatz. DB2 = DB1 minus Versand, Versandverpackung, Pick &amp; Pack, Payment und Rücksendekosten. DB3 = DB2 minus Marketing.</li>
+          <li>Break-even-ROAS = VK (brutto) geteilt durch DB2. Ziel-ROAS = VK (brutto) geteilt durch Ziel-CPA.</li>
+          <li>Der ROAS bezieht sich auf VK Brutto vor Retouren, weil Meta und Google in der Regel diesen Wert als Conversion melden. So kannst du ihn direkt mit dem Ziel-ROAS im Werbekonto vergleichen. Das gilt, wenn dein Tracking diesen Betrag inklusive USt und ohne Versand meldet. Zum Prüfen den Conversion-Wert einer Testbestellung im Werbekonto mit dem Bestellbetrag vergleichen.</li>
+          <li>Versandgebühren, die der Kunde zahlt, sind nicht eingerechnet. Wenn du Versand berechnest, bleibt dir pro Bestellung mehr übrig als angezeigt, und dein tatsächlicher Break-even-ROAS liegt etwas niedriger. Die Werte hier sind dann vorsichtig gerechnet.</li>
+          <li>Bei einer Retoure erstattest du den Kaufpreis. Versand, Versandverpackung und Payment-Gebühren sind trotzdem weg (Shopify erstattet Gebühren bei Rückzahlungen nicht). Die zurückgeschickte Ware wird bewusst als Verlust gerechnet, damit sich die Rechnung nicht schönrechnet.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+  </main>
+  </div>
+</div>
+
+<script src="js/kalkulation.js"></script>
+<script src="js/zahlen.js"></script>
+<script src="js/rechner.js"></script>
+<script src="js/infos.js"></script>
+<script src="js/produkt.js"></script>
+</body>
+</html>
