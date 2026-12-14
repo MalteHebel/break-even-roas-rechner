@@ -8,7 +8,7 @@ Statische Seiten: HTML/CSS/Vanilla-JS, kein Build, keine Abhängigkeiten. Eingab
 
 ## Befehle
 - Lokal starten: `python3 server.py` im Projektordner → http://localhost:8090 (Port als Argument änderbar)
-- Veröffentlichen: Push auf `main` → GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages. Repo: privat, `MalteHebel/break-even-roas-rechner`.
+- Veröffentlichen: Push auf `main` → GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages. Repo `MalteHebel/break-even-roas-rechner` ist öffentlich (Pages geht im Gratis-Tarif nur so). Live: https://maltehebel.github.io/break-even-roas-rechner/
 - Formel kurz prüfen: `node -e 'global.window=global;require("./js/kalkulation.js");console.log(Kalkulation.berechnen({vk:49.9,ust:19,ek:12,versand:4.5,verpackung:0.8,payPct:2.9,payFix:0.35,retQuote:10,retKosten:5,zielDb3:5}))'` → umsatz ≈ 37,74, db1 ≈ 25,74, db2 ≈ 18,14, beRoas ≈ 2,75, zielCpa ≈ 13,14
 
 ## Aufbau
