@@ -20,7 +20,7 @@ Statische Seiten: HTML/CSS/Vanilla-JS, kein Build, keine Abhängigkeiten. Eingab
 - `css/basis.css`: Farben, Seitenleiste, Karten, Formulare; `css/rechner.css`: Rechner-Layout (Kennzahlen, Balken, Rechenweg, Ist-ROAS, Kennzahlen-Leiste)
 - `fonts/inter-latin.woff2`: Inter (variabel 400–700, Latin)
 - `server.py`: lokaler Server ohne Browser-Cache
-- `.github/workflows/pages.yml`: kopiert nur `index.html`, `warenkorb.html`, `css/`, `js/`, `fonts/` nach GitHub Pages. Neue Seitendateien dort ergänzen, sonst fehlen sie online. Alles andere (CLAUDE.md, server.py) bleibt privat.
+- `.github/workflows/pages.yml`: kopiert nur `index.html`, `warenkorb.html`, `css/`, `js/`, `fonts/` nach GitHub Pages. Neue Seitendateien dort ergänzen, sonst fehlen sie online. Alles andere (CLAUDE.md, server.py) kommt nicht auf die Website, ist im öffentlichen Repo aber lesbar: nichts Vertrauliches hineinschreiben.
 
 ## Rechnung (DB-Staffel)
 - Umsatz = VK netto − erstattete Retouren (Quote × VK netto)
@@ -31,7 +31,7 @@ Statische Seiten: HTML/CSS/Vanilla-JS, kein Build, keine Abhängigkeiten. Eingab
 - Ist-ROAS: Werbekosten pro Bestellung = VK brutto / Ist-ROAS; Gewinn (DB3) = DB2 − diese Kosten.
 
 ## Regeln und Stolperfallen
-- ROAS immer auf VK **brutto vor Retouren** (so melden Meta/Google die Conversion); alle Kosten **netto**.
+- ROAS immer auf VK **brutto vor Retouren** (so melden Meta/Google die Conversion in der Regel, hängt vom Tracking ab); alle Kosten **netto**.
 - Jedes Eingabefeld sagt, ob brutto oder netto. Keine Schieberegler, nur Zahlenfelder.
 - Retournierte Ware zählt immer als voller Verlust (EK wird nicht gutgeschrieben).
 - Nicht mehr deckungsgleich mit der großen App: Dort heißt „DB1“ noch der Betrag vor Werbung (= hier DB2) und der Ziel-Gewinn `zielDb2`. Hier `kalkulation.js` und `rechner.js` auf die DB-Staffel umgebaut (`fuerEintrag` und `Rechner.einstellungen` entfernt); `rechner.js` übernimmt alte gespeicherte `zielDb2`-Werte. `zahlen.js` und `infos.js` sind unverändert; `basis.css` ist hier neu (Fulfillment-Look). Änderungen aus der großen App nur von Hand übertragen.
